@@ -1,9 +1,6 @@
 """Minimal 2d gravity engine.
 
-Pure physics, no UI. A world hold bodies; step(world) nadvances the world by one fixed time step using velocity Verlet with pairwise
-gravity and softening. Colliding bodies merge, conserve mass and momentum.
-
-All quantities are arbitrary units not(SI)."""
+Complete physics no UI implementation needed."""
 
 import numpy as np
 
