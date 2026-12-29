@@ -37,7 +37,6 @@ def run_simulation(sim):
         else:
             return
 
-    # Use Popen instead of run so the GUI doesn't freeze
     try:
         subprocess.Popen([sys.executable, filepath])
     except Exception as e:
@@ -74,7 +73,6 @@ if __name__ == "__main__":
     main()
 '''
     pathlib.Path(filepath).write_text(code.strip())
-    # Now try running it again
     run_simulation({"name": os.path.basename(filepath).replace(".py", ""), "filename": filepath})
 
 root = tk.Tk()
@@ -95,7 +93,7 @@ for sim in SIMULATIONS:
     )
     btn.pack(pady=5, fill="x")
 
-# Add a status label at bottom
+
 status = tk.Label(root, text="Click a simulation to launch", font=("Helvetica", 8), fg="gray")
 status.pack(side="bottom", pady=10)
 
