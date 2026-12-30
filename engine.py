@@ -20,7 +20,7 @@ class Body:
 
 class World:
     def __init__(self, bodies=(), G=1.0, softening=0.05, dt=0.01):
-        self.bodies = list(bodies)
+        self.bodies = bodies
         self.G = float(G)
         self.softening = float(softening)
         self.dt = float(dt)
