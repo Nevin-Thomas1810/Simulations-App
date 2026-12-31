@@ -19,17 +19,17 @@ class Body:
         self.kind = kind
 
 class World:
-    def __init__(self, bodies=(), G=1.0, softening=0.05, dt=0.01):
+    def __init__(self, bodies=[], G=1.0, softening=0.05, dt=0.01):
         self.bodies = bodies
         self.G = float(G)
         self.softening = float(softening)
         self.dt = float(dt)
         self.next_id = max((b.id for b in self.bodies), default=0) + 1
 
-    def add_body(self,mass, position, velocity, radius, collidable=True,
-                 color=(255, 255, 255), name="", kind="body"):
+    def add_body(self,mass, pos, v, r, collidable=True,
+                 col=(255, 255, 255), name="", kind="body"):
 
-        body = Body(self.next_id, mass, position, velocity, radius, collidable, color, name, kind)
+        body = Body(self.next_id, mass, pos, v, r, collidable, col, name, kind)
 
         self.next_id += 1
         self.bodies.append(body)

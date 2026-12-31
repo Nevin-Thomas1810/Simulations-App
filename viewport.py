@@ -4,7 +4,7 @@ import math
 
 pygame.init()
 class Workspace:
-    def __init__(self, screen, width=None, height=None, camera_x=0.0, camera_y=0.0, zoom=1.0, trail_buffer=None,gird_spacing=100.0, trail_lenght=300, minscreen_rad=3.0, v_scale=0.1):
+    def __init__(self, screen, width=None, height=None, camera_x=0.0, camera_y=0.0, zoom=1.0, trail_buffer=None,gird_spacing=100.0, trail_lenght=100, minscreen_rad=3.0, v_scale=0.1):
         self.screen = screen
         self.width, self.height = screen.get_size()
         self.cam_x = 0.0
@@ -39,7 +39,7 @@ class Workspace:
         self.cam_y += dy / self.zoom
 
 
-    def zoom(self, factor, screen_pos):
+    def _zoom(self, factor, screen_pos):
         before = self.screen_to_world(screen_pos)
         self.zoom = max(0.01, min(100.0, self.zoom * factor))
         after = self.screen_to_world(screen_pos)
@@ -58,7 +58,7 @@ class Workspace:
             if bid not in alive:
                 del self.trails[bid]
         for b in world.bodies:
-            self.trails.setdefault(b.id,[]).append(float(b.position[0]), float(b.position[1]))
+            self.trails.setdefault(b.id,[]).append((float(b.position[0]), float(b.position[1])))
             if len(self.trails[b.id]) > self.trail_lenght:
                 self.trails[b.id].pop(0)
 
@@ -111,6 +111,8 @@ class Workspace:
 
     def dtrails(self):
         for bodyid, pts in self.trails.items():
+            if self.zoom < 0.3:
+                return
             n = len(pts)
             if n < 2:
                 continue
