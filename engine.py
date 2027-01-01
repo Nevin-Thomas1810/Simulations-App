@@ -25,6 +25,7 @@ class World:
         self.softening = float(softening)
         self.dt = float(dt)
         self.next_id = max((b.id for b in self.bodies), default=0) + 1
+        self.eventmerge = []
 
     def add_body(self,mass, pos, v, r, collidable=True,
                  col=(255, 255, 255), name="", kind="body"):
@@ -99,6 +100,7 @@ def _merge_collisions(world):
                     continue
                 if np.linalg.norm(bj.position - bi.position) < bi.radius + bj.radius:
                     _merge_pair(bi, bj)
+                    world.eventmerge.append((bi.position.copy(), bi.mass, bi.radius, bi.color))
                     bodies.pop(j)
                     changed = True
                     break

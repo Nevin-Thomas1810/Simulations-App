@@ -21,6 +21,30 @@ class Workspace:
         self.labelcolor = (230, 230, 230)
         self.font = pygame.font.SysFont("monospace", 12, bold=False, italic=False, constructor=None)
         self.grid_spacing = gird_spacing
+        self.effects= []
+
+    def add_merge_effects(self,pos, mass, color):
+        self.effects.append({"pos": np.array(pos, dtype = float), "mass": float(mass), "color": tuple(color[:3]), "t": 0.0})
+    def update_effects(self, dt):
+        if dt<=0:
+            return
+        for e in self.effects:
+            e["t"] += dt
+        self.effects = [e for e in self.effects if e["t"] < 1.0]
+
+    def draw_effects(self):
+        for e in self.effects:
+            t = e["t"]
+            if t >= 1.0:
+                continue
+            r = 10.0 + 140.0 * t
+            a = max(0, int(255 * (1-t)))
+            screenx,screeny = self.world_to_screen(e["pos"])
+            size = int(r*2)+8
+            surf = pygame.Surface((size, size), pygame.SRCALPHA)
+            pygame.draw.circle(surf, (*e["color"], a), (size // 2, size // 2), int(r), 2)
+            self.screen.blit(surf, (int(screenx - size // 2), int(screeny - size // 2)))
+
 
     def world_to_screen(self, worldpos):
         worldx, worldy = float(worldpos[0]), float(worldpos[1])
@@ -179,7 +203,7 @@ class Workspace:
         self.dvelvectors(world)
         self.drawcom(world)
         self.drawhud(world)
-        pygame.display.flip()
+        self.draw_effects()
 
     def body_atscreen(self,screen_pos,world):
         for b in reversed(world.bodies):
